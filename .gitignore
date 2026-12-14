@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pt
+temp.bin
+temp.inp
+temp.rpt
+prod_data/
+prod_runs/

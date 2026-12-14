@@ -170,10 +170,11 @@ class HydraulicPINNLoss(nn.Module):
 
         self.head_col = graph_meta["head_col"]
         self.demand_col = graph_meta["demand_col"]
+        self.node_out_cols = [self.head_col, self.demand_col]
 
         stats = graph_meta["norm_stats"]
-        self.register_buffer("node_mean", stats["node_dyn_mean"].float())  # [3]
-        self.register_buffer("node_std", stats["node_dyn_std"].float())    # [3]
+        self.register_buffer("node_mean", stats["node_dyn_mean"][self.node_out_cols].float())  # [2]
+        self.register_buffer("node_std", stats["node_dyn_std"][self.node_out_cols].float())    # [2]
         self.register_buffer("edge_mean", stats["edge_dyn_mean"].float())  # [1]
         self.register_buffer("edge_std", stats["edge_dyn_std"].float())    # [1]
 
@@ -199,11 +200,12 @@ class HydraulicPINNLoss(nn.Module):
         batch,
         controller: StagnationCurriculumController,
     ):
-        # 1. Weighted Supervised Data Loss (Normalized Space)
+        # 1. Weighted Supervised Data Loss (Normalized Space: [Head, Demand])
+        target_node_2 = target_node[:, self.node_out_cols]
         node_weights = torch.where(
             node_mask, controller.w_node_masked, 1.0
         ).unsqueeze(-1)
-        loss_node = (node_weights * (pred_node - target_node) ** 2).mean()
+        loss_node = (node_weights * (pred_node - target_node_2) ** 2).mean()
 
         pipe_pred = pred_edge[infer_pipe_mask]
         pipe_target = target_edge[infer_pipe_mask]
@@ -234,15 +236,15 @@ class HydraulicPINNLoss(nn.Module):
         src, dst = fwd_edge_index
 
         pred_node_phys = pred_node * self.node_std + self.node_mean
-        head_phys = pred_node_phys[:, self.head_col]
-        demand_phys = pred_node_phys[:, self.demand_col]
+        head_phys = pred_node_phys[:, 0]
+        demand_phys = pred_node_phys[:, 1]
 
         pipe_mask_b = self.pipe_mask_1.repeat(B)
         pred_fwd_q = pred_edge[fwd_mask, 0] * self.edge_std[0] + self.edge_mean[0]
         true_fwd_q = target_edge[fwd_mask, 0] * self.edge_std[0] + self.edge_mean[0]
         eff_q_phys = torch.where(pipe_mask_b, pred_fwd_q, true_fwd_q)
 
-        head_scale = self.node_std[self.head_col]
+        head_scale = self.node_std[0]
         flow_scale = self.edge_std[0]
 
         # 3. Annealed Physics Constraints

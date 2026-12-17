@@ -1,0 +1,2947 @@
+{
+  "model_name": "model_3_curriculum_fixed_w",
+  "seed": 44,
+  "config": {
+    "varying_mask": true,
+    "use_physics_annealing": true,
+    "use_weight_climbing": false
+  },
+  "args": {
+    "data_dir": "/Users/nolanschmidt/statistical_modeling_gnn/statistical_modeling_gnn/prod_data/ltown_real_1yr",
+    "out_dir": "/Users/nolanschmidt/statistical_modeling_gnn/statistical_modeling_gnn/prod_runs/ltown_2model_head_demand",
+    "device": "auto",
+    "models": null,
+    "train_stride": 6,
+    "val_stride": 12,
+    "epochs": 80,
+    "batch_size": 32,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "hidden_dim": 64,
+    "num_layers": 10,
+    "lr_decay_factor": 0.5,
+    "rel_eps": 0.005,
+    "patience": 2,
+    "cooldown": 2,
+    "min_epoch_start": 5,
+    "max_weight": 10.0,
+    "lambda_mb": 1.0,
+    "lambda_hw": 1.0,
+    "lambda_pump": 1.0,
+    "lambda_prv": 1.0,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "eval_mask_seed": 12345,
+    "log_every": 1
+  },
+  "best_epoch": 80,
+  "best_val_data_mse": 0.01518728589850967,
+  "train_minutes": 77.41,
+  "test_metrics": {
+    "node_mse_norm": 0.0020354790587835663,
+    "pipe_mse_norm": 0.012145622579319169,
+    "total_data_mse": 0.014181101638102735,
+    "node_rmse_norm": 0.04511628374305187,
+    "pipe_rmse_norm": 0.11020718025300878,
+    "head_rmse_m": 0.35592520236968994,
+    "pressure_rmse_m": 0.35592520236968994,
+    "demand_rmse_m3s": 8.343550143763423e-05,
+    "flow_rmse_m3s": 0.0003733292167585342
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "elapsed_sec": 51.25,
+      "lr": 0.001,
+      "train": {
+        "total": 0.34687418488700406,
+        "data_node": 0.15780332558210086,
+        "data_edge": 0.18907085991178463,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5536905369727441,
+        "pipe_mask_rate": 0.7541140360379878
+      },
+      "val": {
+        "node_mse_norm": 0.007826711130787832,
+        "pipe_mse_norm": 0.13840483235053733,
+        "total_data_mse": 0.14623154348132517,
+        "node_rmse_norm": 0.08846870141913371,
+        "pipe_rmse_norm": 0.37202799941743275,
+        "head_rmse_m": 1.4497414827346802,
+        "pressure_rmse_m": 1.4497414827346802,
+        "demand_rmse_m3s": 0.00015398988034576178,
+        "flow_rmse_m3s": 0.0012602529283110187
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 2,
+      "elapsed_sec": 51.52,
+      "lr": 0.001,
+      "train": {
+        "total": 0.05556602361155491,
+        "data_node": 0.006218098954973267,
+        "data_edge": 0.04934792469919117,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5665692697163501,
+        "pipe_mask_rate": 0.7663452858122995
+      },
+      "val": {
+        "node_mse_norm": 0.006155617301653155,
+        "pipe_mse_norm": 0.07713826399997126,
+        "total_data_mse": 0.0832938813016244,
+        "node_rmse_norm": 0.07845774213965856,
+        "pipe_rmse_norm": 0.2777377612064504,
+        "head_rmse_m": 0.8578981161117554,
+        "pressure_rmse_m": 0.8578981161117554,
+        "demand_rmse_m3s": 0.00014277594164013863,
+        "flow_rmse_m3s": 0.000940842698428827
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 3,
+      "elapsed_sec": 51.3,
+      "lr": 0.001,
+      "train": {
+        "total": 0.03543433823616676,
+        "data_node": 0.004542701161813502,
+        "data_edge": 0.03089163694165501,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5548611790526147,
+        "pipe_mask_rate": 0.7547755750550676
+      },
+      "val": {
+        "node_mse_norm": 0.008024447249413152,
+        "pipe_mse_norm": 0.12475879240891453,
+        "total_data_mse": 0.1327832396583277,
+        "node_rmse_norm": 0.0895792791297918,
+        "pipe_rmse_norm": 0.3532121068266411,
+        "head_rmse_m": 0.7976797223091125,
+        "pressure_rmse_m": 0.7976797223091125,
+        "demand_rmse_m3s": 0.0001648793404456228,
+        "flow_rmse_m3s": 0.0011965136834868034
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 4,
+      "elapsed_sec": 51.13,
+      "lr": 0.001,
+      "train": {
+        "total": 0.028175820490601015,
+        "data_node": 0.003947266950302459,
+        "data_edge": 0.024228553554298832,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5605245580860213,
+        "pipe_mask_rate": 0.7606196511753873
+      },
+      "val": {
+        "node_mse_norm": 0.004988363498568458,
+        "pipe_mse_norm": 0.05730390791562042,
+        "total_data_mse": 0.06229227141418888,
+        "node_rmse_norm": 0.07062834769813363,
+        "pipe_rmse_norm": 0.23938234670839958,
+        "head_rmse_m": 0.6974360346794128,
+        "pressure_rmse_m": 0.6974360346794128,
+        "demand_rmse_m3s": 0.00012933535617776215,
+        "flow_rmse_m3s": 0.0008109128987539523
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 5,
+      "elapsed_sec": 51.12,
+      "lr": 0.001,
+      "train": {
+        "total": 0.02587617883349166,
+        "data_node": 0.003634927901774158,
+        "data_edge": 0.02224125093445669,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5692069623984543,
+        "pipe_mask_rate": 0.7691994366807505
+      },
+      "val": {
+        "node_mse_norm": 0.004981428377094921,
+        "pipe_mse_norm": 0.05259160254099817,
+        "total_data_mse": 0.05757303091809309,
+        "node_rmse_norm": 0.07057923474432774,
+        "pipe_rmse_norm": 0.22932859076224701,
+        "head_rmse_m": 0.6870323419570923,
+        "pressure_rmse_m": 0.6870323419570923,
+        "demand_rmse_m3s": 0.00012934586266055703,
+        "flow_rmse_m3s": 0.0007768555821232048
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 6,
+      "elapsed_sec": 51.22,
+      "lr": 0.001,
+      "train": {
+        "total": 0.023154710464520393,
+        "data_node": 0.0034762352528476636,
+        "data_edge": 0.019678475235412322,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5761525518753949,
+        "pipe_mask_rate": 0.775072400967755
+      },
+      "val": {
+        "node_mse_norm": 0.006445265765500637,
+        "pipe_mse_norm": 0.07950957357935517,
+        "total_data_mse": 0.08595483934485582,
+        "node_rmse_norm": 0.08028241255406215,
+        "pipe_rmse_norm": 0.28197442007982776,
+        "head_rmse_m": 0.7916300892829895,
+        "pressure_rmse_m": 0.7916300892829895,
+        "demand_rmse_m3s": 0.0001470255956519395,
+        "flow_rmse_m3s": 0.0009551944723807595
+      },
+      "physics_stage": 0,
+      "active_physics": [],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 7,
+      "elapsed_sec": 51.22,
+      "lr": 0.001,
+      "train": {
+        "total": 0.02244046058724908,
+        "data_node": 0.003507021778366632,
+        "data_edge": 0.018933438849361505,
+        "mass_balance": 0.0,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5758994403228261,
+        "pipe_mask_rate": 0.7751937312678311
+      },
+      "val": {
+        "node_mse_norm": 0.005637816835956217,
+        "pipe_mse_norm": 0.05382523252495769,
+        "total_data_mse": 0.05946304936091391,
+        "node_rmse_norm": 0.07508539695544146,
+        "pipe_rmse_norm": 0.23200265628858152,
+        "head_rmse_m": 0.6106101870536804,
+        "pressure_rmse_m": 0.6106101870536804,
+        "demand_rmse_m3s": 0.00013870897237211466,
+        "flow_rmse_m3s": 0.0007859140371731896
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": "physics:mass_balance"
+    },
+    {
+      "epoch": 8,
+      "elapsed_sec": 53.45,
+      "lr": 0.001,
+      "train": {
+        "total": 0.02738037852606937,
+        "data_node": 0.00330226222034909,
+        "data_edge": 0.016747486092807615,
+        "mass_balance": 0.007330630229043415,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5780042656106886,
+        "pipe_mask_rate": 0.7772736792691312
+      },
+      "val": {
+        "node_mse_norm": 0.005131170860726475,
+        "pipe_mse_norm": 0.046560790539909205,
+        "total_data_mse": 0.05169196140063568,
+        "node_rmse_norm": 0.07163219151140411,
+        "pipe_rmse_norm": 0.2157794951794753,
+        "head_rmse_m": 0.5902804732322693,
+        "pressure_rmse_m": 0.5902804732322693,
+        "demand_rmse_m3s": 0.00013226468581706285,
+        "flow_rmse_m3s": 0.0007309577265561708
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 9,
+      "elapsed_sec": 53.6,
+      "lr": 0.001,
+      "train": {
+        "total": 0.02642252874725005,
+        "data_node": 0.003585980227521432,
+        "data_edge": 0.016793279067363616,
+        "mass_balance": 0.006043269477930723,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5876075309865615,
+        "pipe_mask_rate": 0.7867634420250619
+      },
+      "val": {
+        "node_mse_norm": 0.004916645549021561,
+        "pipe_mse_norm": 0.04446976780931467,
+        "total_data_mse": 0.04938641335833623,
+        "node_rmse_norm": 0.07011879597527014,
+        "pipe_rmse_norm": 0.21087856175845535,
+        "head_rmse_m": 0.6113059520721436,
+        "pressure_rmse_m": 0.6113059520721436,
+        "demand_rmse_m3s": 0.00012917890853714198,
+        "flow_rmse_m3s": 0.000714355708146348
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 10,
+      "elapsed_sec": 53.52,
+      "lr": 0.001,
+      "train": {
+        "total": 0.021637915295177425,
+        "data_node": 0.002944912499705561,
+        "data_edge": 0.013934158404156858,
+        "mass_balance": 0.004758844374879902,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5898472383910535,
+        "pipe_mask_rate": 0.7891004947098561
+      },
+      "val": {
+        "node_mse_norm": 0.004899901653166205,
+        "pipe_mse_norm": 0.04573098633595791,
+        "total_data_mse": 0.050630887989124115,
+        "node_rmse_norm": 0.0699992975190909,
+        "pipe_rmse_norm": 0.21384804496641513,
+        "head_rmse_m": 0.627309262752533,
+        "pressure_rmse_m": 0.627309262752533,
+        "demand_rmse_m3s": 0.0001288039202336222,
+        "flow_rmse_m3s": 0.0007244148970091806
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 11,
+      "elapsed_sec": 53.49,
+      "lr": 0.001,
+      "train": {
+        "total": 0.020547660143157235,
+        "data_node": 0.0027270008201156957,
+        "data_edge": 0.013325761689567098,
+        "mass_balance": 0.004494897598778111,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.5894492531134412,
+        "pipe_mask_rate": 0.7885833965261997
+      },
+      "val": {
+        "node_mse_norm": 0.0046844613832631166,
+        "pipe_mse_norm": 0.04136977039068799,
+        "total_data_mse": 0.046054231773951106,
+        "node_rmse_norm": 0.06844312517165706,
+        "pipe_rmse_norm": 0.203395600716161,
+        "head_rmse_m": 0.6056898832321167,
+        "pressure_rmse_m": 0.6056898832321167,
+        "demand_rmse_m3s": 0.0001260106946574524,
+        "flow_rmse_m3s": 0.0006890070150889544
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 12,
+      "elapsed_sec": 53.55,
+      "lr": 0.001,
+      "train": {
+        "total": 0.0194114812692396,
+        "data_node": 0.0027254009135432686,
+        "data_edge": 0.012749314523648981,
+        "mass_balance": 0.00393676582565592,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6020515605515124,
+        "pipe_mask_rate": 0.800046221066698
+      },
+      "val": {
+        "node_mse_norm": 0.005350420280551234,
+        "pipe_mse_norm": 0.042142047457883074,
+        "total_data_mse": 0.04749246773843431,
+        "node_rmse_norm": 0.07314656711392022,
+        "pipe_rmse_norm": 0.20528528310106176,
+        "head_rmse_m": 0.7160486578941345,
+        "pressure_rmse_m": 0.7160486578941345,
+        "demand_rmse_m3s": 0.00013401027536019683,
+        "flow_rmse_m3s": 0.0006954083552108757
+      },
+      "physics_stage": 1,
+      "active_physics": [
+        "mass_balance"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 13,
+      "elapsed_sec": 53.46,
+      "lr": 0.001,
+      "train": {
+        "total": 0.021537299403080752,
+        "data_node": 0.002900114672538502,
+        "data_edge": 0.014291931035642335,
+        "mass_balance": 0.004345253707074067,
+        "hazen_williams": 0.0,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6074418448155222,
+        "pipe_mask_rate": 0.8052200917199319
+      },
+      "val": {
+        "node_mse_norm": 0.004634221905973325,
+        "pipe_mse_norm": 0.04668123019299888,
+        "total_data_mse": 0.0513154520989722,
+        "node_rmse_norm": 0.06807511958104315,
+        "pipe_rmse_norm": 0.21605839533098195,
+        "head_rmse_m": 0.5757309198379517,
+        "pressure_rmse_m": 0.5757309198379517,
+        "demand_rmse_m3s": 0.00012557038280647248,
+        "flow_rmse_m3s": 0.0007319025068769881
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": "physics:hazen_williams"
+    },
+    {
+      "epoch": 14,
+      "elapsed_sec": 55.24,
+      "lr": 0.001,
+      "train": {
+        "total": 0.019704624459001365,
+        "data_node": 0.0026377670795601957,
+        "data_edge": 0.013016026582739322,
+        "mass_balance": 0.003917335570954225,
+        "hazen_williams": 0.0001334952210967149,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6061163374021942,
+        "pipe_mask_rate": 0.8035099122521963
+      },
+      "val": {
+        "node_mse_norm": 0.004930803942572755,
+        "pipe_mse_norm": 0.039911596914264595,
+        "total_data_mse": 0.04484240085683735,
+        "node_rmse_norm": 0.07021968344113177,
+        "pipe_rmse_norm": 0.19977887003951292,
+        "head_rmse_m": 0.5258421897888184,
+        "pressure_rmse_m": 0.5258421897888184,
+        "demand_rmse_m3s": 0.0001300813746638596,
+        "flow_rmse_m3s": 0.0006767552613680099
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 15,
+      "elapsed_sec": 55.12,
+      "lr": 0.001,
+      "train": {
+        "total": 0.01811425757223095,
+        "data_node": 0.0025115430207460435,
+        "data_edge": 0.012054052893559333,
+        "mass_balance": 0.0034512845720194914,
+        "hazen_williams": 9.737705622207726e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6175446722242567,
+        "pipe_mask_rate": 0.814212978008886
+      },
+      "val": {
+        "node_mse_norm": 0.004294675709661709,
+        "pipe_mse_norm": 0.03693572164006365,
+        "total_data_mse": 0.04123039734972536,
+        "node_rmse_norm": 0.06553377533502636,
+        "pipe_rmse_norm": 0.19218668434640224,
+        "head_rmse_m": 0.5082715749740601,
+        "pressure_rmse_m": 0.5082715749740601,
+        "demand_rmse_m3s": 0.00012126429646741599,
+        "flow_rmse_m3s": 0.0006510365674336646
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 16,
+      "elapsed_sec": 55.54,
+      "lr": 0.001,
+      "train": {
+        "total": 0.020017627004558353,
+        "data_node": 0.0025299307025871635,
+        "data_edge": 0.01372580466110235,
+        "mass_balance": 0.0036763848502529796,
+        "hazen_williams": 8.550672035769322e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6333008870579838,
+        "pipe_mask_rate": 0.8286686166179211
+      },
+      "val": {
+        "node_mse_norm": 0.004268136514839551,
+        "pipe_mse_norm": 0.040260679750827616,
+        "total_data_mse": 0.04452881626566717,
+        "node_rmse_norm": 0.06533097668671081,
+        "pipe_rmse_norm": 0.20065064104265307,
+        "head_rmse_m": 0.5166547894477844,
+        "pressure_rmse_m": 0.5166547894477844,
+        "demand_rmse_m3s": 0.0001208092799060978,
+        "flow_rmse_m3s": 0.0006797084045756298
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 17,
+      "elapsed_sec": 55.22,
+      "lr": 0.001,
+      "train": {
+        "total": 0.018727081430942014,
+        "data_node": 0.00252837083040694,
+        "data_edge": 0.012620591817216741,
+        "mass_balance": 0.003499154690835698,
+        "hazen_williams": 7.896407644699626e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6340768743963803,
+        "pipe_mask_rate": 0.8288823890513877
+      },
+      "val": {
+        "node_mse_norm": 0.0040175937399565985,
+        "pipe_mse_norm": 0.037128751806407685,
+        "total_data_mse": 0.04114634554636428,
+        "node_rmse_norm": 0.06338449132048468,
+        "pipe_rmse_norm": 0.19268822435843785,
+        "head_rmse_m": 0.5241225361824036,
+        "pressure_rmse_m": 0.5241225361824036,
+        "demand_rmse_m3s": 0.0001170204923255369,
+        "flow_rmse_m3s": 0.0006527355451176637
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 18,
+      "elapsed_sec": 55.05,
+      "lr": 0.001,
+      "train": {
+        "total": 0.017085440247471814,
+        "data_node": 0.00237280516885221,
+        "data_edge": 0.0116496749496197,
+        "mass_balance": 0.0029936392490258986,
+        "hazen_williams": 6.932082729702481e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6410424470901489,
+        "pipe_mask_rate": 0.8355468891055539
+      },
+      "val": {
+        "node_mse_norm": 0.004325572284554605,
+        "pipe_mse_norm": 0.03661353276524502,
+        "total_data_mse": 0.040939105049799626,
+        "node_rmse_norm": 0.06576908304480614,
+        "pipe_rmse_norm": 0.19134662987689388,
+        "head_rmse_m": 0.532538652420044,
+        "pressure_rmse_m": 0.532538652420044,
+        "demand_rmse_m3s": 0.00012151767441537231,
+        "flow_rmse_m3s": 0.0006481908646725917
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 19,
+      "elapsed_sec": 55.22,
+      "lr": 0.001,
+      "train": {
+        "total": 0.018275775509624698,
+        "data_node": 0.0024691215271945874,
+        "data_edge": 0.012352495659994923,
+        "mass_balance": 0.003384235983690113,
+        "hazen_williams": 6.992234983496685e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6427293038835713,
+        "pipe_mask_rate": 0.8363470913227204
+      },
+      "val": {
+        "node_mse_norm": 0.004035548542984681,
+        "pipe_mse_norm": 0.03704395765804246,
+        "total_data_mse": 0.04107950620102714,
+        "node_rmse_norm": 0.06352596746988337,
+        "pipe_rmse_norm": 0.1924680691908205,
+        "head_rmse_m": 0.5389511585235596,
+        "pressure_rmse_m": 0.5389511585235596,
+        "demand_rmse_m3s": 0.00011716437438735738,
+        "flow_rmse_m3s": 0.0006519897647056865
+      },
+      "physics_stage": 2,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 20,
+      "elapsed_sec": 55.19,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.017300253783906597,
+        "data_node": 0.0023683049725186007,
+        "data_edge": 0.011869342985496023,
+        "mass_balance": 0.0030009667288658083,
+        "hazen_williams": 6.163901250141375e-05,
+        "pump_head_curve": 0.0,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6542658765331593,
+        "pipe_mask_rate": 0.8461170692954936
+      },
+      "val": {
+        "node_mse_norm": 0.0041301165239646465,
+        "pipe_mse_norm": 0.043400568040333744,
+        "total_data_mse": 0.04753068456429839,
+        "node_rmse_norm": 0.06426598263439723,
+        "pipe_rmse_norm": 0.2083280298959642,
+        "head_rmse_m": 0.4899308979511261,
+        "pressure_rmse_m": 0.4899308979511261,
+        "demand_rmse_m3s": 0.00011898523371201009,
+        "flow_rmse_m3s": 0.0007057157260657293
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": "physics:pump_head_curve"
+    },
+    {
+      "epoch": 21,
+      "elapsed_sec": 58.12,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.01641629964015842,
+        "data_node": 0.002287850882462378,
+        "data_edge": 0.009393903600916364,
+        "mass_balance": 0.0020581540301612584,
+        "hazen_williams": 8.851670699264075e-05,
+        "pump_head_curve": 0.0025878743338741033,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6562624639934964,
+        "pipe_mask_rate": 0.8489856642472862
+      },
+      "val": {
+        "node_mse_norm": 0.003940245432288012,
+        "pipe_mse_norm": 0.03730328525337394,
+        "total_data_mse": 0.04124353068566195,
+        "node_rmse_norm": 0.0627713743061916,
+        "pipe_rmse_norm": 0.19314058416959895,
+        "head_rmse_m": 0.4919787049293518,
+        "pressure_rmse_m": 0.4919787049293518,
+        "demand_rmse_m3s": 0.00011611179797910154,
+        "flow_rmse_m3s": 0.000654267923803028
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 22,
+      "elapsed_sec": 57.92,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.012408305984599138,
+        "data_node": 0.0019983613057049858,
+        "data_edge": 0.008243835243256458,
+        "mass_balance": 0.001815246318746967,
+        "hazen_williams": 5.395436047228644e-05,
+        "pump_head_curve": 0.00029690879746340214,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6578444134955312,
+        "pipe_mask_rate": 0.8507016213483588
+      },
+      "val": {
+        "node_mse_norm": 0.003780810420625368,
+        "pipe_mse_norm": 0.03126900758841326,
+        "total_data_mse": 0.03504981800903863,
+        "node_rmse_norm": 0.06148829498876488,
+        "pipe_rmse_norm": 0.17683044870274253,
+        "head_rmse_m": 0.4864462614059448,
+        "pressure_rmse_m": 0.4864462614059448,
+        "demand_rmse_m3s": 0.00011370197171345353,
+        "flow_rmse_m3s": 0.0005990169856600855
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 23,
+      "elapsed_sec": 57.94,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.013515706707912137,
+        "data_node": 0.001957063593603427,
+        "data_edge": 0.009335173138727745,
+        "mass_balance": 0.001934324802976905,
+        "hazen_williams": 4.9503190454142776e-05,
+        "pump_head_curve": 0.00023964197848340668,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6735606618956024,
+        "pipe_mask_rate": 0.8636897410898099
+      },
+      "val": {
+        "node_mse_norm": 0.0038238381394104064,
+        "pipe_mse_norm": 0.03330004217323017,
+        "total_data_mse": 0.03712388031264058,
+        "node_rmse_norm": 0.06183719058471533,
+        "pipe_rmse_norm": 0.18248299146284885,
+        "head_rmse_m": 0.4773387610912323,
+        "pressure_rmse_m": 0.4773387610912323,
+        "demand_rmse_m3s": 0.00011444200208643451,
+        "flow_rmse_m3s": 0.0006181650970306875
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 24,
+      "elapsed_sec": 58.06,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.014219993377238317,
+        "data_node": 0.0020803360052382438,
+        "data_edge": 0.00988270537136427,
+        "mass_balance": 0.001981540843296577,
+        "hazen_williams": 4.72574402759646e-05,
+        "pump_head_curve": 0.0002281537125597775,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6843179166706559,
+        "pipe_mask_rate": 0.8730899505290179
+      },
+      "val": {
+        "node_mse_norm": 0.004050306106366933,
+        "pipe_mse_norm": 0.033899450350182596,
+        "total_data_mse": 0.03794975645654953,
+        "node_rmse_norm": 0.06364201526010103,
+        "pipe_rmse_norm": 0.18411803374515653,
+        "head_rmse_m": 0.4921730160713196,
+        "pressure_rmse_m": 0.4921730160713196,
+        "demand_rmse_m3s": 0.0001177750455099158,
+        "flow_rmse_m3s": 0.0006237038382744038
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 25,
+      "elapsed_sec": 58.03,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.0138971090681997,
+        "data_node": 0.002073887647342643,
+        "data_edge": 0.009616530639746415,
+        "mass_balance": 0.0019013377983926557,
+        "hazen_williams": 4.69010445788454e-05,
+        "pump_head_curve": 0.0002584519925043352,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.682705992343379,
+        "pipe_mask_rate": 0.8702011338605461
+      },
+      "val": {
+        "node_mse_norm": 0.003867745366809754,
+        "pipe_mse_norm": 0.030277792913878644,
+        "total_data_mse": 0.0341455382806884,
+        "node_rmse_norm": 0.06219120007533022,
+        "pipe_rmse_norm": 0.17400515197510286,
+        "head_rmse_m": 0.48762980103492737,
+        "pressure_rmse_m": 0.48762980103492737,
+        "demand_rmse_m3s": 0.00011503702262416482,
+        "flow_rmse_m3s": 0.0005894462316310043
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 26,
+      "elapsed_sec": 58.16,
+      "lr": 0.0005,
+      "train": {
+        "total": 0.01359495311805041,
+        "data_node": 0.001978455669873583,
+        "data_edge": 0.009538039583347592,
+        "mass_balance": 0.0018161413106105588,
+        "hazen_williams": 4.4672683982164874e-05,
+        "pump_head_curve": 0.00021764389528387707,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6895100386314142,
+        "pipe_mask_rate": 0.8754761130971759
+      },
+      "val": {
+        "node_mse_norm": 0.0037417962897369587,
+        "pipe_mse_norm": 0.0408485645841929,
+        "total_data_mse": 0.044590360873929855,
+        "node_rmse_norm": 0.061170223881697204,
+        "pipe_rmse_norm": 0.20211027827449277,
+        "head_rmse_m": 0.5163546204566956,
+        "pressure_rmse_m": 0.5163546204566956,
+        "demand_rmse_m3s": 0.00011284220090601593,
+        "flow_rmse_m3s": 0.0006846529574011653
+      },
+      "physics_stage": 3,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 27,
+      "elapsed_sec": 58.1,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.0138074606559635,
+        "data_node": 0.002024462213435399,
+        "data_edge": 0.00970699912777134,
+        "mass_balance": 0.0018389700854111925,
+        "hazen_williams": 4.3315075848059835e-05,
+        "pump_head_curve": 0.0001937141279460561,
+        "prv_behavior": 0.0,
+        "node_mask_rate": 0.6989650997461058,
+        "pipe_mask_rate": 0.8843158921027007
+      },
+      "val": {
+        "node_mse_norm": 0.0037659759313194772,
+        "pipe_mse_norm": 0.03752034971696879,
+        "total_data_mse": 0.04128632564828827,
+        "node_rmse_norm": 0.0613675478679039,
+        "pipe_rmse_norm": 0.1937017029273847,
+        "head_rmse_m": 0.4829844534397125,
+        "pressure_rmse_m": 0.4829844534397125,
+        "demand_rmse_m3s": 0.00011349892156431451,
+        "flow_rmse_m3s": 0.0006561687257822798
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": "physics:prv_behavior"
+    },
+    {
+      "epoch": 28,
+      "elapsed_sec": 59.85,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.011495978650606536,
+        "data_node": 0.001862945396367923,
+        "data_edge": 0.00782707370635049,
+        "mass_balance": 0.0013643857992552465,
+        "hazen_williams": 5.276264324921238e-05,
+        "pump_head_curve": 0.0001696349367871424,
+        "prv_behavior": 0.0002191762511298959,
+        "node_mask_rate": 0.7052562618567273,
+        "pipe_mask_rate": 0.8896082042393417
+      },
+      "val": {
+        "node_mse_norm": 0.0030131712892146204,
+        "pipe_mse_norm": 0.02733925676695051,
+        "total_data_mse": 0.03035242805616513,
+        "node_rmse_norm": 0.0548923609367881,
+        "pipe_rmse_norm": 0.1653458701236608,
+        "head_rmse_m": 0.4659910798072815,
+        "pressure_rmse_m": 0.4659910798072815,
+        "demand_rmse_m3s": 0.0001012384527712129,
+        "flow_rmse_m3s": 0.0005601127262834524
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 29,
+      "elapsed_sec": 59.7,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.011459480515784687,
+        "data_node": 0.0017942129168659448,
+        "data_edge": 0.008125676610354893,
+        "mass_balance": 0.0013314103846152137,
+        "hazen_williams": 3.9959902147719865e-05,
+        "pump_head_curve": 0.00015187478994074113,
+        "prv_behavior": 1.6345874519769128e-05,
+        "node_mask_rate": 0.70998878821828,
+        "pipe_mask_rate": 0.8941032029754846
+      },
+      "val": {
+        "node_mse_norm": 0.0032465508413038126,
+        "pipe_mse_norm": 0.02835032365610945,
+        "total_data_mse": 0.03159687449741327,
+        "node_rmse_norm": 0.056978512101526595,
+        "pipe_rmse_norm": 0.1683755435213483,
+        "head_rmse_m": 0.4721587300300598,
+        "pressure_rmse_m": 0.4721587300300598,
+        "demand_rmse_m3s": 0.00010518522321945056,
+        "flow_rmse_m3s": 0.0005703758107212919
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 30,
+      "elapsed_sec": 59.77,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.01123267394167925,
+        "data_node": 0.0017666785055588858,
+        "data_edge": 0.00792287830080764,
+        "mass_balance": 0.0013273529233593566,
+        "hazen_williams": 3.8991152054270325e-05,
+        "pump_head_curve": 0.000164523835653847,
+        "prv_behavior": 1.2249209352126391e-05,
+        "node_mask_rate": 0.7181583037563398,
+        "pipe_mask_rate": 0.8976651139277105
+      },
+      "val": {
+        "node_mse_norm": 0.0030169581306280437,
+        "pipe_mse_norm": 0.026219524152094834,
+        "total_data_mse": 0.029236482282722877,
+        "node_rmse_norm": 0.05492684344314758,
+        "pipe_rmse_norm": 0.16192443963804487,
+        "head_rmse_m": 0.46134766936302185,
+        "pressure_rmse_m": 0.46134766936302185,
+        "demand_rmse_m3s": 0.00010134480544365942,
+        "flow_rmse_m3s": 0.0005485225562014635
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 31,
+      "elapsed_sec": 59.6,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.011579161888487588,
+        "data_node": 0.0017855185875364768,
+        "data_edge": 0.008297662032171596,
+        "mass_balance": 0.0012900258195312584,
+        "hazen_williams": 3.7610990356150224e-05,
+        "pump_head_curve": 0.00015824402022796374,
+        "prv_behavior": 1.0100464213810126e-05,
+        "node_mask_rate": 0.7260580582556382,
+        "pipe_mask_rate": 0.9036391867981111
+      },
+      "val": {
+        "node_mse_norm": 0.0031159827683834317,
+        "pipe_mse_norm": 0.026585180698715936,
+        "total_data_mse": 0.02970116346709937,
+        "node_rmse_norm": 0.05582098860091455,
+        "pipe_rmse_norm": 0.16304962649057475,
+        "head_rmse_m": 0.4623834788799286,
+        "pressure_rmse_m": 0.4623834788799286,
+        "demand_rmse_m3s": 0.00010304994066245854,
+        "flow_rmse_m3s": 0.000552334151102972
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 32,
+      "elapsed_sec": 59.68,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.012935814686314343,
+        "data_node": 0.0019363088157405357,
+        "data_edge": 0.009413696632544004,
+        "mass_balance": 0.0013893972373159689,
+        "hazen_williams": 3.700174903772921e-05,
+        "pump_head_curve": 0.00014751436114821012,
+        "prv_behavior": 1.1895901767881393e-05,
+        "node_mask_rate": 0.7403522150968415,
+        "pipe_mask_rate": 0.9127620698371454
+      },
+      "val": {
+        "node_mse_norm": 0.0033116090881832178,
+        "pipe_mse_norm": 0.027133643110537092,
+        "total_data_mse": 0.03044525219872031,
+        "node_rmse_norm": 0.057546581898347514,
+        "pipe_rmse_norm": 0.16472292830852994,
+        "head_rmse_m": 0.46524766087532043,
+        "pressure_rmse_m": 0.46524766087532043,
+        "demand_rmse_m3s": 0.00010633134661475196,
+        "flow_rmse_m3s": 0.0005580024973546744
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 33,
+      "elapsed_sec": 59.73,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.012281526520458701,
+        "data_node": 0.0019267165649901419,
+        "data_edge": 0.008785427145026867,
+        "mass_balance": 0.0013600738016048483,
+        "hazen_williams": 3.644851034657811e-05,
+        "pump_head_curve": 0.00016187752828723294,
+        "prv_behavior": 1.0982945053720731e-05,
+        "node_mask_rate": 0.7403688670763003,
+        "pipe_mask_rate": 0.9125454085870096
+      },
+      "val": {
+        "node_mse_norm": 0.003567658837459535,
+        "pipe_mse_norm": 0.027105856592165144,
+        "total_data_mse": 0.030673515429624678,
+        "node_rmse_norm": 0.059729882282317744,
+        "pipe_rmse_norm": 0.1646385635024952,
+        "head_rmse_m": 0.46040651202201843,
+        "pressure_rmse_m": 0.46040651202201843,
+        "demand_rmse_m3s": 0.00011054725473513827,
+        "flow_rmse_m3s": 0.0005577167097418653
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 34,
+      "elapsed_sec": 59.53,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.011575710491027708,
+        "data_node": 0.0018344882825462548,
+        "data_edge": 0.008288181346104621,
+        "mass_balance": 0.0012437512687243084,
+        "hazen_williams": 3.546678844525089e-05,
+        "pump_head_curve": 0.00016499918788896714,
+        "prv_behavior": 8.82368780236183e-06,
+        "node_mask_rate": 0.750793077431473,
+        "pipe_mask_rate": 0.9189874697577028
+      },
+      "val": {
+        "node_mse_norm": 0.0031737746470286566,
+        "pipe_mse_norm": 0.026719695144240146,
+        "total_data_mse": 0.029893469791268803,
+        "node_rmse_norm": 0.05633626404926632,
+        "pipe_rmse_norm": 0.16346160143666813,
+        "head_rmse_m": 0.46533775329589844,
+        "pressure_rmse_m": 0.46533775329589844,
+        "demand_rmse_m3s": 0.00010401231702417135,
+        "flow_rmse_m3s": 0.0005537297251807778
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 35,
+      "elapsed_sec": 59.63,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.012297522007591195,
+        "data_node": 0.0018845364372276402,
+        "data_edge": 0.008914308135513386,
+        "mass_balance": 0.0012894241145379793,
+        "hazen_williams": 3.47109859884607e-05,
+        "pump_head_curve": 0.00016562304563372962,
+        "prv_behavior": 8.919330837349716e-06,
+        "node_mask_rate": 0.7568644312472125,
+        "pipe_mask_rate": 0.9228267071101023
+      },
+      "val": {
+        "node_mse_norm": 0.0034844776302057263,
+        "pipe_mse_norm": 0.027857908984389765,
+        "total_data_mse": 0.03134238661459549,
+        "node_rmse_norm": 0.05902946408536779,
+        "pipe_rmse_norm": 0.16690688716883365,
+        "head_rmse_m": 0.46276405453681946,
+        "pressure_rmse_m": 0.46276405453681946,
+        "demand_rmse_m3s": 0.00010918925545411184,
+        "flow_rmse_m3s": 0.0005654007054285788
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 36,
+      "elapsed_sec": 59.58,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.011861657486388497,
+        "data_node": 0.0018988580832537873,
+        "data_edge": 0.008499656453290406,
+        "mass_balance": 0.001259331636319509,
+        "hazen_williams": 3.46873337810013e-05,
+        "pump_head_curve": 0.00015915918425128803,
+        "prv_behavior": 9.964832085102197e-06,
+        "node_mask_rate": 0.7586661876416674,
+        "pipe_mask_rate": 0.9239446791608005
+      },
+      "val": {
+        "node_mse_norm": 0.0026560848889852014,
+        "pipe_mse_norm": 0.023833398653007456,
+        "total_data_mse": 0.026489483541992657,
+        "node_rmse_norm": 0.051537218483201065,
+        "pipe_rmse_norm": 0.15438069391283177,
+        "head_rmse_m": 0.45920249819755554,
+        "pressure_rmse_m": 0.45920249819755554,
+        "demand_rmse_m3s": 9.485671762377024e-05,
+        "flow_rmse_m3s": 0.0005229679537104661
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 37,
+      "elapsed_sec": 59.59,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.012781176790351572,
+        "data_node": 0.001903021851481468,
+        "data_edge": 0.009386172806661503,
+        "mass_balance": 0.0012849496701866194,
+        "hazen_williams": 3.380198735482017e-05,
+        "pump_head_curve": 0.00016497029948392213,
+        "prv_behavior": 8.260161846212416e-06,
+        "node_mask_rate": 0.7723175732918035,
+        "pipe_mask_rate": 0.9319351460657939
+      },
+      "val": {
+        "node_mse_norm": 0.0027985268931170573,
+        "pipe_mse_norm": 0.02455073226357647,
+        "total_data_mse": 0.027349259156693527,
+        "node_rmse_norm": 0.052901104838340166,
+        "pipe_rmse_norm": 0.1566867328894711,
+        "head_rmse_m": 0.46075963973999023,
+        "pressure_rmse_m": 0.46075963973999023,
+        "demand_rmse_m3s": 9.746292926138267e-05,
+        "flow_rmse_m3s": 0.0005307797108299838
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 38,
+      "elapsed_sec": 59.74,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.012274080326208492,
+        "data_node": 0.0019278125692877212,
+        "data_edge": 0.008891296308195474,
+        "mass_balance": 0.001236095521720796,
+        "hazen_williams": 3.3571509461016e-05,
+        "pump_head_curve": 0.00017621057268591244,
+        "prv_behavior": 9.093868414079314e-06,
+        "node_mask_rate": 0.7763573711214502,
+        "pipe_mask_rate": 0.9345033040840661
+      },
+      "val": {
+        "node_mse_norm": 0.002663761189989241,
+        "pipe_mse_norm": 0.022199542693999524,
+        "total_data_mse": 0.024863303883988764,
+        "node_rmse_norm": 0.05161163812541936,
+        "pipe_rmse_norm": 0.14899510963115375,
+        "head_rmse_m": 0.4495947062969208,
+        "pressure_rmse_m": 0.4495947062969208,
+        "demand_rmse_m3s": 9.50866742641665e-05,
+        "flow_rmse_m3s": 0.0005047241699837607
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 39,
+      "elapsed_sec": 59.71,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.013473319336528481,
+        "data_node": 0.0020165540780141657,
+        "data_edge": 0.009952882244525587,
+        "mass_balance": 0.0012647513927149228,
+        "hazen_williams": 3.292670495474477e-05,
+        "pump_head_curve": 0.0001973532936901,
+        "prv_behavior": 8.851602163250551e-06,
+        "node_mask_rate": 0.7835577360165664,
+        "pipe_mask_rate": 0.9380218827862649
+      },
+      "val": {
+        "node_mse_norm": 0.0031680861493989317,
+        "pipe_mse_norm": 0.027073864404019238,
+        "total_data_mse": 0.03024195055341817,
+        "node_rmse_norm": 0.05628575440907701,
+        "pipe_rmse_norm": 0.16454137596367438,
+        "head_rmse_m": 0.4536033868789673,
+        "pressure_rmse_m": 0.4536033868789673,
+        "demand_rmse_m3s": 0.00010401364852441475,
+        "flow_rmse_m3s": 0.0005573874848432391
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 40,
+      "elapsed_sec": 59.59,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.013359967469438619,
+        "data_node": 0.0019238602412633256,
+        "data_edge": 0.009943581172843385,
+        "mass_balance": 0.0013062606723918246,
+        "hazen_williams": 3.240039807803673e-05,
+        "pump_head_curve": 0.00014680131867161216,
+        "prv_behavior": 7.063712163014072e-06,
+        "node_mask_rate": 0.7900054262354483,
+        "pipe_mask_rate": 0.9420200050554296
+      },
+      "val": {
+        "node_mse_norm": 0.0026786718318187216,
+        "pipe_mse_norm": 0.02399644570381725,
+        "total_data_mse": 0.02667511753563597,
+        "node_rmse_norm": 0.051755886929109055,
+        "pipe_rmse_norm": 0.15490786198194476,
+        "head_rmse_m": 0.4474438726902008,
+        "pressure_rmse_m": 0.4474438726902008,
+        "demand_rmse_m3s": 9.538279846310616e-05,
+        "flow_rmse_m3s": 0.0005247537469944448
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 41,
+      "elapsed_sec": 59.65,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.013523398784104905,
+        "data_node": 0.0019683036082759012,
+        "data_edge": 0.010089368328111234,
+        "mass_balance": 0.0012691841569570886,
+        "hazen_williams": 3.204032312888421e-05,
+        "pump_head_curve": 0.00015603767764439588,
+        "prv_behavior": 8.464655809719713e-06,
+        "node_mask_rate": 0.7951642450164346,
+        "pipe_mask_rate": 0.9438168490232196
+      },
+      "val": {
+        "node_mse_norm": 0.0028514130875650794,
+        "pipe_mse_norm": 0.02200253650737307,
+        "total_data_mse": 0.02485394959493815,
+        "node_rmse_norm": 0.05339862439768537,
+        "pipe_rmse_norm": 0.14833252006007674,
+        "head_rmse_m": 0.44610387086868286,
+        "pressure_rmse_m": 0.44610387086868286,
+        "demand_rmse_m3s": 9.854578820522875e-05,
+        "flow_rmse_m3s": 0.0005024796334205834
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 42,
+      "elapsed_sec": 59.49,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.014846100870008563,
+        "data_node": 0.002114116618397579,
+        "data_edge": 0.011152877478428136,
+        "mass_balance": 0.0013700086156247196,
+        "hazen_williams": 3.113349175097397e-05,
+        "pump_head_curve": 0.00016922972631470295,
+        "prv_behavior": 8.734904819599857e-06,
+        "node_mask_rate": 0.8172715613265442,
+        "pipe_mask_rate": 0.9547481312967169
+      },
+      "val": {
+        "node_mse_norm": 0.0027752253882044136,
+        "pipe_mse_norm": 0.02275362840737177,
+        "total_data_mse": 0.025528853795576182,
+        "node_rmse_norm": 0.052680408010990325,
+        "pipe_rmse_norm": 0.15084305886374677,
+        "head_rmse_m": 0.4578944146633148,
+        "pressure_rmse_m": 0.4578944146633148,
+        "demand_rmse_m3s": 9.706474520498887e-05,
+        "flow_rmse_m3s": 0.0005109841381458138
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 43,
+      "elapsed_sec": 59.59,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.013591789158389848,
+        "data_node": 0.001978533758836634,
+        "data_edge": 0.010158346589119021,
+        "mass_balance": 0.0012377730821825418,
+        "hazen_williams": 3.083294585272609e-05,
+        "pump_head_curve": 0.00017777706606365328,
+        "prv_behavior": 8.525769845809146e-06,
+        "node_mask_rate": 0.8147704178211735,
+        "pipe_mask_rate": 0.9535810493626545
+      },
+      "val": {
+        "node_mse_norm": 0.003051055595999299,
+        "pipe_mse_norm": 0.021088221367429296,
+        "total_data_mse": 0.024139276963428595,
+        "node_rmse_norm": 0.055236361176305766,
+        "pipe_rmse_norm": 0.1452178410782549,
+        "head_rmse_m": 0.45476213097572327,
+        "pressure_rmse_m": 0.45476213097572327,
+        "demand_rmse_m3s": 0.00010199419193668291,
+        "flow_rmse_m3s": 0.0004919285907202047
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 44,
+      "elapsed_sec": 59.59,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.014932155005292954,
+        "data_node": 0.00210662795568579,
+        "data_edge": 0.011273301555318575,
+        "mass_balance": 0.0013252929171084676,
+        "hazen_williams": 3.08829118367178e-05,
+        "pump_head_curve": 0.0001874936170863852,
+        "prv_behavior": 8.556009415651062e-06,
+        "node_mask_rate": 0.8194063604267594,
+        "pipe_mask_rate": 0.955250785397031
+      },
+      "val": {
+        "node_mse_norm": 0.002471045323489636,
+        "pipe_mse_norm": 0.021891448129803745,
+        "total_data_mse": 0.02436249345329338,
+        "node_rmse_norm": 0.049709609971208144,
+        "pipe_rmse_norm": 0.147957588956443,
+        "head_rmse_m": 0.4551912844181061,
+        "pressure_rmse_m": 0.4551912844181061,
+        "demand_rmse_m3s": 9.137886809185147e-05,
+        "flow_rmse_m3s": 0.0005012095461636855
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 45,
+      "elapsed_sec": 60.24,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.014084595199552626,
+        "data_node": 0.0020095311578521443,
+        "data_edge": 0.010614482783925494,
+        "mass_balance": 0.0012669967726372134,
+        "hazen_williams": 3.0280980342402568e-05,
+        "pump_head_curve": 0.00015622412358270654,
+        "prv_behavior": 7.079344390761619e-06,
+        "node_mask_rate": 0.8225302929971733,
+        "pipe_mask_rate": 0.957012963564799
+      },
+      "val": {
+        "node_mse_norm": 0.0026787469457765305,
+        "pipe_mse_norm": 0.020544860276981748,
+        "total_data_mse": 0.023223607222758277,
+        "node_rmse_norm": 0.051756612580196266,
+        "pipe_rmse_norm": 0.14333478390461174,
+        "head_rmse_m": 0.48096171021461487,
+        "pressure_rmse_m": 0.48096171021461487,
+        "demand_rmse_m3s": 9.507503273198381e-05,
+        "flow_rmse_m3s": 0.0004855496936453153
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 46,
+      "elapsed_sec": 59.98,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.015880180044355346,
+        "data_node": 0.002181312959379474,
+        "data_edge": 0.012169767148622305,
+        "mass_balance": 0.0013246517696150037,
+        "hazen_williams": 2.934207537822468e-05,
+        "pump_head_curve": 0.00016729848372241713,
+        "prv_behavior": 7.807612395974942e-06,
+        "node_mask_rate": 0.8363382082359464,
+        "pipe_mask_rate": 0.9629177048351558
+      },
+      "val": {
+        "node_mse_norm": 0.0038464498320062417,
+        "pipe_mse_norm": 0.02256818847102615,
+        "total_data_mse": 0.026414638303032395,
+        "node_rmse_norm": 0.06201975356292737,
+        "pipe_rmse_norm": 0.15022712295396645,
+        "head_rmse_m": 0.45511800050735474,
+        "pressure_rmse_m": 0.45511800050735474,
+        "demand_rmse_m3s": 0.00011496161459945142,
+        "flow_rmse_m3s": 0.000508897641873576
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 47,
+      "elapsed_sec": 59.9,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.016486134747761526,
+        "data_node": 0.0023005045276269123,
+        "data_edge": 0.012567092119137835,
+        "mass_balance": 0.001394949022990962,
+        "hazen_williams": 2.8844566083112975e-05,
+        "pump_head_curve": 0.0001865514444896428,
+        "prv_behavior": 8.193043098133761e-06,
+        "node_mask_rate": 0.8464959836473652,
+        "pipe_mask_rate": 0.9670978225544339
+      },
+      "val": {
+        "node_mse_norm": 0.002752908983590294,
+        "pipe_mse_norm": 0.028163041871761687,
+        "total_data_mse": 0.03091595085535198,
+        "node_rmse_norm": 0.05246817114775675,
+        "pipe_rmse_norm": 0.16781847893412002,
+        "head_rmse_m": 0.4494808316230774,
+        "pressure_rmse_m": 0.4494808316230774,
+        "demand_rmse_m3s": 9.673189197201282e-05,
+        "flow_rmse_m3s": 0.0005684887423328584
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 48,
+      "elapsed_sec": 59.88,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.015339751318827564,
+        "data_node": 0.0021982590077457083,
+        "data_edge": 0.011659671400302376,
+        "mass_balance": 0.0012709054240676897,
+        "hazen_williams": 2.869438033848103e-05,
+        "pump_head_curve": 0.00017471938318920283,
+        "prv_behavior": 7.5016274033164726e-06,
+        "node_mask_rate": 0.8476782829932917,
+        "pipe_mask_rate": 0.9676640306214548
+      },
+      "val": {
+        "node_mse_norm": 0.003115459967243679,
+        "pipe_mse_norm": 0.022489495006034043,
+        "total_data_mse": 0.02560495497327772,
+        "node_rmse_norm": 0.05581630556785068,
+        "pipe_rmse_norm": 0.14996497926527394,
+        "head_rmse_m": 0.4381707012653351,
+        "pressure_rmse_m": 0.4381707012653351,
+        "demand_rmse_m3s": 0.00010324097092961892,
+        "flow_rmse_m3s": 0.0005080096244344846
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 49,
+      "elapsed_sec": 59.92,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.01582164860336609,
+        "data_node": 0.0022183598110488817,
+        "data_edge": 0.012119126359451246,
+        "mass_balance": 0.0012888317352489514,
+        "hazen_williams": 2.834417232733792e-05,
+        "pump_head_curve": 0.0001598669373539879,
+        "prv_behavior": 7.11956752273217e-06,
+        "node_mask_rate": 0.8587485931278054,
+        "pipe_mask_rate": 0.9723930235077434
+      },
+      "val": {
+        "node_mse_norm": 0.0026309303204372267,
+        "pipe_mse_norm": 0.022216373555868342,
+        "total_data_mse": 0.024847303876305567,
+        "node_rmse_norm": 0.05129259518134393,
+        "pipe_rmse_norm": 0.14905158018574757,
+        "head_rmse_m": 0.44288840889930725,
+        "pressure_rmse_m": 0.44288840889930725,
+        "demand_rmse_m3s": 9.453385428059846e-05,
+        "flow_rmse_m3s": 0.0005049154652139629
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 50,
+      "elapsed_sec": 60.05,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.016814846287365834,
+        "data_node": 0.002312449023456258,
+        "data_edge": 0.012940865431857459,
+        "mass_balance": 0.0013700700129132743,
+        "hazen_williams": 2.7960218175115015e-05,
+        "pump_head_curve": 0.00015753269162458166,
+        "prv_behavior": 5.96888618031764e-06,
+        "node_mask_rate": 0.8626418534447166,
+        "pipe_mask_rate": 0.9734676633084147
+      },
+      "val": {
+        "node_mse_norm": 0.0029131888305656685,
+        "pipe_mse_norm": 0.019757897637747938,
+        "total_data_mse": 0.022671086468313607,
+        "node_rmse_norm": 0.053973964376962974,
+        "pipe_rmse_norm": 0.14056278895122967,
+        "head_rmse_m": 0.43435725569725037,
+        "pressure_rmse_m": 0.43435725569725037,
+        "demand_rmse_m3s": 9.974664135370404e-05,
+        "flow_rmse_m3s": 0.0004761595005342227
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 51,
+      "elapsed_sec": 59.84,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.017085868719161724,
+        "data_node": 0.002363952363877758,
+        "data_edge": 0.013197827840747398,
+        "mass_balance": 0.001302330617129413,
+        "hazen_williams": 2.75265543713627e-05,
+        "pump_head_curve": 0.00018598833443308585,
+        "prv_behavior": 8.243038021592999e-06,
+        "node_mask_rate": 0.868623286758373,
+        "pipe_mask_rate": 0.9750565124760745
+      },
+      "val": {
+        "node_mse_norm": 0.002439114131480167,
+        "pipe_mse_norm": 0.01943826132673558,
+        "total_data_mse": 0.021877375458215748,
+        "node_rmse_norm": 0.04938738838489202,
+        "pipe_rmse_norm": 0.13942116527534684,
+        "head_rmse_m": 0.4471190273761749,
+        "pressure_rmse_m": 0.4471190273761749,
+        "demand_rmse_m3s": 9.083453915081918e-05,
+        "flow_rmse_m3s": 0.0004722922255366057
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 52,
+      "elapsed_sec": 59.9,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.01763090643228269,
+        "data_node": 0.002380142256532327,
+        "data_edge": 0.013613901086443779,
+        "mass_balance": 0.0014440346605089657,
+        "hazen_williams": 2.7760023732340188e-05,
+        "pump_head_curve": 0.00015877163458236622,
+        "prv_behavior": 6.29676960596317e-06,
+        "node_mask_rate": 0.8731126895917007,
+        "pipe_mask_rate": 0.9774080092442105
+      },
+      "val": {
+        "node_mse_norm": 0.0027664680151613507,
+        "pipe_mse_norm": 0.01923814699357134,
+        "total_data_mse": 0.022004615008732693,
+        "node_rmse_norm": 0.05259722440548884,
+        "pipe_rmse_norm": 0.13870164740756089,
+        "head_rmse_m": 0.43309032917022705,
+        "pressure_rmse_m": 0.43309032917022705,
+        "demand_rmse_m3s": 9.712052997201681e-05,
+        "flow_rmse_m3s": 0.00046985484313186924
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 53,
+      "elapsed_sec": 59.81,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.018368751258631938,
+        "data_node": 0.0024045632640812913,
+        "data_edge": 0.01434016132459434,
+        "mass_balance": 0.0013980324727063086,
+        "hazen_williams": 2.697149084388656e-05,
+        "pump_head_curve": 0.0001903823353643103,
+        "prv_behavior": 8.640216816910966e-06,
+        "node_mask_rate": 0.8823046466104345,
+        "pipe_mask_rate": 0.980279493012671
+      },
+      "val": {
+        "node_mse_norm": 0.0025062464845326546,
+        "pipe_mse_norm": 0.018532196036719878,
+        "total_data_mse": 0.02103844252125253,
+        "node_rmse_norm": 0.050062425875427315,
+        "pipe_rmse_norm": 0.13613300862289013,
+        "head_rmse_m": 0.43733376264572144,
+        "pressure_rmse_m": 0.43733376264572144,
+        "demand_rmse_m3s": 9.222140943165869e-05,
+        "flow_rmse_m3s": 0.00046115352345909276
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 54,
+      "elapsed_sec": 59.94,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.018361296967353696,
+        "data_node": 0.002416703834661033,
+        "data_edge": 0.014358589390377983,
+        "mass_balance": 0.0013611181025862012,
+        "hazen_williams": 2.6760061197873095e-05,
+        "pump_head_curve": 0.00018900672679164393,
+        "prv_behavior": 9.11880966769887e-06,
+        "node_mask_rate": 0.892485736553965,
+        "pipe_mask_rate": 0.9839222908316146
+      },
+      "val": {
+        "node_mse_norm": 0.0025174762109723267,
+        "pipe_mse_norm": 0.026196272322097182,
+        "total_data_mse": 0.02871374853306951,
+        "node_rmse_norm": 0.05017445775464172,
+        "pipe_rmse_norm": 0.1618526253172842,
+        "head_rmse_m": 0.4383319020271301,
+        "pressure_rmse_m": 0.4383319020271301,
+        "demand_rmse_m3s": 9.242761734640226e-05,
+        "flow_rmse_m3s": 0.0005482792836301113
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 55,
+      "elapsed_sec": 60.02,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.019222011250364626,
+        "data_node": 0.0024832361873872335,
+        "data_edge": 0.015062682095647248,
+        "mass_balance": 0.0014669799725251162,
+        "hazen_williams": 2.685915813320986e-05,
+        "pump_head_curve": 0.0001742467675772739,
+        "prv_behavior": 8.0070493922428e-06,
+        "node_mask_rate": 0.8953931930018406,
+        "pipe_mask_rate": 0.9846820496154224
+      },
+      "val": {
+        "node_mse_norm": 0.0031881363487182165,
+        "pipe_mse_norm": 0.018495192665859295,
+        "total_data_mse": 0.02168332901457751,
+        "node_rmse_norm": 0.05646358427091054,
+        "pipe_rmse_norm": 0.13599703182738693,
+        "head_rmse_m": 0.42678603529930115,
+        "pressure_rmse_m": 0.42678603529930115,
+        "demand_rmse_m3s": 0.00010456789459567517,
+        "flow_rmse_m3s": 0.0004606928991109695
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 56,
+      "elapsed_sec": 59.85,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.018988960409792616,
+        "data_node": 0.0024173406415369386,
+        "data_edge": 0.014990798404038537,
+        "mass_balance": 0.0013861789762231163,
+        "hazen_williams": 2.6348485213626797e-05,
+        "pump_head_curve": 0.00016309947862169625,
+        "prv_behavior": 5.194432033408554e-06,
+        "node_mask_rate": 0.8995795309933182,
+        "pipe_mask_rate": 0.9855660275159756
+      },
+      "val": {
+        "node_mse_norm": 0.0023506319057856892,
+        "pipe_mse_norm": 0.01723827704109428,
+        "total_data_mse": 0.01958890894687997,
+        "node_rmse_norm": 0.048483315746612146,
+        "pipe_rmse_norm": 0.13129461923892494,
+        "head_rmse_m": 0.42765897512435913,
+        "pressure_rmse_m": 0.42765897512435913,
+        "demand_rmse_m3s": 8.927535236580297e-05,
+        "flow_rmse_m3s": 0.000444763374333222
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 57,
+      "elapsed_sec": 59.97,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.019231309113549252,
+        "data_node": 0.0024647168631001916,
+        "data_edge": 0.01509788484720428,
+        "mass_balance": 0.0014361053034115364,
+        "hazen_williams": 2.628593561549601e-05,
+        "pump_head_curve": 0.00019681945720305546,
+        "prv_behavior": 9.496671319996737e-06,
+        "node_mask_rate": 0.9068265247968287,
+        "pipe_mask_rate": 0.9871115444336088
+      },
+      "val": {
+        "node_mse_norm": 0.0022932380418636046,
+        "pipe_mse_norm": 0.01669665970149031,
+        "total_data_mse": 0.018989897743353915,
+        "node_rmse_norm": 0.047887765053963464,
+        "pipe_rmse_norm": 0.12921555518392633,
+        "head_rmse_m": 0.43089982867240906,
+        "pressure_rmse_m": 0.43089982867240906,
+        "demand_rmse_m3s": 8.810091821942478e-05,
+        "flow_rmse_m3s": 0.0004377204996905577
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 58,
+      "elapsed_sec": 60.1,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.018934656019791277,
+        "data_node": 0.0024523647435106873,
+        "data_edge": 0.014928468398360255,
+        "mass_balance": 0.0013655119217944398,
+        "hazen_williams": 2.61457376539695e-05,
+        "pump_head_curve": 0.00015646464787149691,
+        "prv_behavior": 5.700520721481606e-06,
+        "node_mask_rate": 0.9079255624534258,
+        "pipe_mask_rate": 0.9877413064673357
+      },
+      "val": {
+        "node_mse_norm": 0.002972130921773185,
+        "pipe_mse_norm": 0.018316375623745423,
+        "total_data_mse": 0.021288506545518608,
+        "node_rmse_norm": 0.054517253432039156,
+        "pipe_rmse_norm": 0.13533800509740573,
+        "head_rmse_m": 0.42621350288391113,
+        "pressure_rmse_m": 0.42621350288391113,
+        "demand_rmse_m3s": 0.0001008522740448825,
+        "flow_rmse_m3s": 0.0004584604317493876
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 59,
+      "elapsed_sec": 59.9,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.01928974660052583,
+        "data_node": 0.0025526576202204512,
+        "data_edge": 0.01511740002635063,
+        "mass_balance": 0.0014192286834692936,
+        "hazen_williams": 2.6079141075480913e-05,
+        "pump_head_curve": 0.00016690519356071413,
+        "prv_behavior": 7.476077159772341e-06,
+        "node_mask_rate": 0.9100203959770452,
+        "pipe_mask_rate": 0.9884259560177635
+      },
+      "val": {
+        "node_mse_norm": 0.002489572041442823,
+        "pipe_mse_norm": 0.015950793979037058,
+        "total_data_mse": 0.01844036602047988,
+        "node_rmse_norm": 0.0498956114447235,
+        "pipe_rmse_norm": 0.1262964527571422,
+        "head_rmse_m": 0.424703449010849,
+        "pressure_rmse_m": 0.424703449010849,
+        "demand_rmse_m3s": 9.201303328154609e-05,
+        "flow_rmse_m3s": 0.0004278319768182061
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 60,
+      "elapsed_sec": 59.93,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.0192901817071282,
+        "data_node": 0.002549771996202812,
+        "data_edge": 0.01516673232069592,
+        "mass_balance": 0.0013849358401547363,
+        "hazen_williams": 2.5634323877835604e-05,
+        "pump_head_curve": 0.00015754968263577895,
+        "prv_behavior": 5.557532940834861e-06,
+        "node_mask_rate": 0.9157553777196049,
+        "pipe_mask_rate": 0.990193911818868
+      },
+      "val": {
+        "node_mse_norm": 0.0025369418543588723,
+        "pipe_mse_norm": 0.021167345084803148,
+        "total_data_mse": 0.02370428693916202,
+        "node_rmse_norm": 0.05036806383373171,
+        "pipe_rmse_norm": 0.14549001713108412,
+        "head_rmse_m": 0.44724538922309875,
+        "pressure_rmse_m": 0.44724538922309875,
+        "demand_rmse_m3s": 9.271890303352848e-05,
+        "flow_rmse_m3s": 0.0004928505930107079
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 61,
+      "elapsed_sec": 60.05,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.02024128074130786,
+        "data_node": 0.002572004345026525,
+        "data_edge": 0.015999482237289545,
+        "mass_balance": 0.0014506064277763169,
+        "hazen_williams": 2.5534167066117555e-05,
+        "pump_head_curve": 0.00018601414642058575,
+        "prv_behavior": 7.639503552376946e-06,
+        "node_mask_rate": 0.9216335692436867,
+        "pipe_mask_rate": 0.9913812154696099
+      },
+      "val": {
+        "node_mse_norm": 0.0021915285818658284,
+        "pipe_mse_norm": 0.015515401502262077,
+        "total_data_mse": 0.017706930084127905,
+        "node_rmse_norm": 0.04681376487600446,
+        "pipe_rmse_norm": 0.12456083454385683,
+        "head_rmse_m": 0.42190077900886536,
+        "pressure_rmse_m": 0.42190077900886536,
+        "demand_rmse_m3s": 8.61188891576603e-05,
+        "flow_rmse_m3s": 0.0004219525324238379
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 62,
+      "elapsed_sec": 59.89,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020491011693976283,
+        "data_node": 0.002656980618694493,
+        "data_edge": 0.016166079735833835,
+        "mass_balance": 0.0014576378604092824,
+        "hazen_williams": 2.5408671151833712e-05,
+        "pump_head_curve": 0.0001766666396196895,
+        "prv_behavior": 8.238219447627308e-06,
+        "node_mask_rate": 0.9271587359359841,
+        "pipe_mask_rate": 0.9926031849203742
+      },
+      "val": {
+        "node_mse_norm": 0.0025019195773845946,
+        "pipe_mse_norm": 0.016527137635880835,
+        "total_data_mse": 0.019029057213265428,
+        "node_rmse_norm": 0.05001919209048258,
+        "pipe_rmse_norm": 0.12855791549290474,
+        "head_rmse_m": 0.41961467266082764,
+        "pressure_rmse_m": 0.41961467266082764,
+        "demand_rmse_m3s": 9.22941617318429e-05,
+        "flow_rmse_m3s": 0.00043549273095357734
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 63,
+      "elapsed_sec": 59.82,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.0212125700941078,
+        "data_node": 0.002644823231046496,
+        "data_edge": 0.016815400152814155,
+        "mass_balance": 0.0015573511254711966,
+        "hazen_williams": 2.488214046571836e-05,
+        "pump_head_curve": 0.00016230374021688476,
+        "prv_behavior": 7.809804470359261e-06,
+        "node_mask_rate": 0.933163484716727,
+        "pipe_mask_rate": 0.9933571660708456
+      },
+      "val": {
+        "node_mse_norm": 0.002356694240500126,
+        "pipe_mse_norm": 0.014927116417880021,
+        "total_data_mse": 0.017283810658380146,
+        "node_rmse_norm": 0.04854579529166379,
+        "pipe_rmse_norm": 0.12217657884341017,
+        "head_rmse_m": 0.4128435254096985,
+        "pressure_rmse_m": 0.4128435254096985,
+        "demand_rmse_m3s": 8.952706411946565e-05,
+        "flow_rmse_m3s": 0.00041387581445359004
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 64,
+      "elapsed_sec": 59.93,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020590178327622756,
+        "data_node": 0.002635683520739667,
+        "data_edge": 0.016316100806484813,
+        "mass_balance": 0.0014449303088636667,
+        "hazen_williams": 2.489091543228901e-05,
+        "pump_head_curve": 0.00016236907389361921,
+        "prv_behavior": 6.2036951393107966e-06,
+        "node_mask_rate": 0.9380025857414296,
+        "pipe_mask_rate": 0.9941284801213287
+      },
+      "val": {
+        "node_mse_norm": 0.002176170562214424,
+        "pipe_mse_norm": 0.014777922398026958,
+        "total_data_mse": 0.016954092960241383,
+        "node_rmse_norm": 0.046649443321591995,
+        "pipe_rmse_norm": 0.1215644783562491,
+        "head_rmse_m": 0.4108801782131195,
+        "pressure_rmse_m": 0.4108801782131195,
+        "demand_rmse_m3s": 8.590397192165256e-05,
+        "flow_rmse_m3s": 0.00041180231075877864
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 65,
+      "elapsed_sec": 60.0,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.021281692229844388,
+        "data_node": 0.0026783450666413296,
+        "data_edge": 0.01693297970212168,
+        "mass_balance": 0.0014681941114390402,
+        "hazen_williams": 2.4712796389959218e-05,
+        "pump_head_curve": 0.00016952262247084743,
+        "prv_behavior": 7.937925981417232e-06,
+        "node_mask_rate": 0.9390283551870607,
+        "pipe_mask_rate": 0.9943191420214479
+      },
+      "val": {
+        "node_mse_norm": 0.0022208446037531053,
+        "pipe_mse_norm": 0.016785226819464448,
+        "total_data_mse": 0.019006071423217554,
+        "node_rmse_norm": 0.04712583796340501,
+        "pipe_rmse_norm": 0.12955781265313354,
+        "head_rmse_m": 0.44051459431648254,
+        "pressure_rmse_m": 0.44051459431648254,
+        "demand_rmse_m3s": 8.65436450112611e-05,
+        "flow_rmse_m3s": 0.0004388799043011788
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 66,
+      "elapsed_sec": 59.92,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020810607472568556,
+        "data_node": 0.0027018674527556677,
+        "data_edge": 0.01636932621910876,
+        "mass_balance": 0.0015107810842725478,
+        "hazen_williams": 2.450826121549338e-05,
+        "pump_head_curve": 0.0001958741389482824,
+        "prv_behavior": 8.250378171848507e-06,
+        "node_mask_rate": 0.9431647380193074,
+        "pipe_mask_rate": 0.9947871303217408
+      },
+      "val": {
+        "node_mse_norm": 0.002308597952261961,
+        "pipe_mse_norm": 0.016106228731351858,
+        "total_data_mse": 0.01841482668361382,
+        "node_rmse_norm": 0.04804787146442557,
+        "pipe_rmse_norm": 0.12691031767099104,
+        "head_rmse_m": 0.41410407423973083,
+        "pressure_rmse_m": 0.41410407423973083,
+        "demand_rmse_m3s": 8.856051863403991e-05,
+        "flow_rmse_m3s": 0.00042991145754674485
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 67,
+      "elapsed_sec": 59.79,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.021715180773068877,
+        "data_node": 0.002704333772371505,
+        "data_edge": 0.01729774253893327,
+        "mass_balance": 0.0015097391747510413,
+        "hazen_williams": 2.405851625666567e-05,
+        "pump_head_curve": 0.00017461626128684667,
+        "prv_behavior": 4.690566939729953e-06,
+        "node_mask_rate": 0.945629248899572,
+        "pipe_mask_rate": 0.9952897844220556
+      },
+      "val": {
+        "node_mse_norm": 0.0022314211174720797,
+        "pipe_mse_norm": 0.015040017603257967,
+        "total_data_mse": 0.017271438720730045,
+        "node_rmse_norm": 0.04723792033390208,
+        "pipe_rmse_norm": 0.12263774950339706,
+        "head_rmse_m": 0.4079400300979614,
+        "pressure_rmse_m": 0.4079400300979614,
+        "demand_rmse_m3s": 8.706041262485087e-05,
+        "flow_rmse_m3s": 0.00041543804008071947
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 68,
+      "elapsed_sec": 59.77,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.022659207921889093,
+        "data_node": 0.002717902988584992,
+        "data_edge": 0.01812029961204412,
+        "mass_balance": 0.001603169953815785,
+        "hazen_williams": 2.429607928301789e-05,
+        "pump_head_curve": 0.00018584045340509453,
+        "prv_behavior": 7.698921668705618e-06,
+        "node_mask_rate": 0.9475442409515381,
+        "pipe_mask_rate": 0.995506445672191
+      },
+      "val": {
+        "node_mse_norm": 0.002149406729745219,
+        "pipe_mse_norm": 0.014621635496732505,
+        "total_data_mse": 0.016771042226477725,
+        "node_rmse_norm": 0.04636169463841048,
+        "pipe_rmse_norm": 0.12091995491535922,
+        "head_rmse_m": 0.3976418077945709,
+        "pressure_rmse_m": 0.3976418077945709,
+        "demand_rmse_m3s": 8.546964090783149e-05,
+        "flow_rmse_m3s": 0.0004096189736039986
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 69,
+      "elapsed_sec": 59.93,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.02158468575795102,
+        "data_node": 0.002686616518759942,
+        "data_edge": 0.017158081067202527,
+        "mass_balance": 0.001553657806015823,
+        "hazen_williams": 2.470082001868267e-05,
+        "pump_head_curve": 0.00015502180172749825,
+        "prv_behavior": 6.607705008748489e-06,
+        "node_mask_rate": 0.9479272393619314,
+        "pipe_mask_rate": 0.9955497779222181
+      },
+      "val": {
+        "node_mse_norm": 0.0022018737029368303,
+        "pipe_mse_norm": 0.016071091564578057,
+        "total_data_mse": 0.018272965267514887,
+        "node_rmse_norm": 0.046924127087638295,
+        "pipe_rmse_norm": 0.12677180902936605,
+        "head_rmse_m": 0.408054381608963,
+        "pressure_rmse_m": 0.408054381608963,
+        "demand_rmse_m3s": 8.645695197628811e-05,
+        "flow_rmse_m3s": 0.00042944225651489346
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 70,
+      "elapsed_sec": 60.03,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.021810950841632933,
+        "data_node": 0.0026934637709405103,
+        "data_edge": 0.017353617074881113,
+        "mass_balance": 0.0015554009795225427,
+        "hazen_williams": 2.460324120714658e-05,
+        "pump_head_curve": 0.00017756256386633883,
+        "prv_behavior": 6.303283195396278e-06,
+        "node_mask_rate": 0.948846435546875,
+        "pipe_mask_rate": 0.9956537753222829
+      },
+      "val": {
+        "node_mse_norm": 0.0024377099050390265,
+        "pipe_mse_norm": 0.016864437920139065,
+        "total_data_mse": 0.01930214782517809,
+        "node_rmse_norm": 0.04937316989052887,
+        "pipe_rmse_norm": 0.12986315074007354,
+        "head_rmse_m": 0.4160783886909485,
+        "pressure_rmse_m": 0.4160783886909485,
+        "demand_rmse_m3s": 9.108590893447399e-05,
+        "flow_rmse_m3s": 0.00043991424370249695
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 71,
+      "elapsed_sec": 59.89,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.02137382054835363,
+        "data_node": 0.002694951416468065,
+        "data_edge": 0.016979059518552293,
+        "mass_balance": 0.001506637537158003,
+        "hazen_williams": 2.412283198413016e-05,
+        "pump_head_curve": 0.00016318717376052043,
+        "prv_behavior": 5.862074463900819e-06,
+        "node_mask_rate": 0.9484634371364817,
+        "pipe_mask_rate": 0.9956104430722563
+      },
+      "val": {
+        "node_mse_norm": 0.0022503705811761873,
+        "pipe_mse_norm": 0.016024136186038537,
+        "total_data_mse": 0.018274506767214725,
+        "node_rmse_norm": 0.047438071010278096,
+        "pipe_rmse_norm": 0.12658647710572618,
+        "head_rmse_m": 0.42198479175567627,
+        "pressure_rmse_m": 0.42198479175567627,
+        "demand_rmse_m3s": 8.731838897801936e-05,
+        "flow_rmse_m3s": 0.00042881444059823554
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 72,
+      "elapsed_sec": 59.74,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.021117324953034422,
+        "data_node": 0.002695523634601652,
+        "data_edge": 0.016727137269780916,
+        "mass_balance": 0.0015037582093070632,
+        "hazen_williams": 2.4092840650910207e-05,
+        "pump_head_curve": 0.00016181091462213278,
+        "prv_behavior": 5.00204044408961e-06,
+        "node_mask_rate": 0.9497656317318187,
+        "pipe_mask_rate": 0.9957577727223483
+      },
+      "val": {
+        "node_mse_norm": 0.0022602673406219727,
+        "pipe_mse_norm": 0.013810745275910485,
+        "total_data_mse": 0.016071012616532456,
+        "node_rmse_norm": 0.04754226898899518,
+        "pipe_rmse_norm": 0.11751912727684155,
+        "head_rmse_m": 0.39699533581733704,
+        "pressure_rmse_m": 0.39699533581733704,
+        "demand_rmse_m3s": 8.773960144026205e-05,
+        "flow_rmse_m3s": 0.00039809859611403996
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 73,
+      "elapsed_sec": 59.94,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020206840158580177,
+        "data_node": 0.0026684917326943547,
+        "data_edge": 0.01592265313698186,
+        "mass_balance": 0.0014397531811732288,
+        "hazen_williams": 2.343486023426141e-05,
+        "pump_head_curve": 0.0001484561483094201,
+        "prv_behavior": 4.051197525795407e-06,
+        "node_mask_rate": 0.9480504651474797,
+        "pipe_mask_rate": 0.9954891127721803
+      },
+      "val": {
+        "node_mse_norm": 0.002163329351090524,
+        "pipe_mse_norm": 0.013886214786020248,
+        "total_data_mse": 0.016049544137110773,
+        "node_rmse_norm": 0.0465116044777056,
+        "pipe_rmse_norm": 0.11783978439398236,
+        "head_rmse_m": 0.39837974309921265,
+        "pressure_rmse_m": 0.39837974309921265,
+        "demand_rmse_m3s": 8.575082756578922e-05,
+        "flow_rmse_m3s": 0.00039918482906288596
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 74,
+      "elapsed_sec": 59.92,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020883244190827693,
+        "data_node": 0.002748060208940087,
+        "data_edge": 0.0164157013755803,
+        "mass_balance": 0.0015030751610479128,
+        "hazen_williams": 2.388446124326103e-05,
+        "pump_head_curve": 0.00018487643054648442,
+        "prv_behavior": 7.646524227906043e-06,
+        "node_mask_rate": 0.9473910415873809,
+        "pipe_mask_rate": 0.9954891127721801
+      },
+      "val": {
+        "node_mse_norm": 0.002205625408930136,
+        "pipe_mse_norm": 0.01382412440448585,
+        "total_data_mse": 0.016029749813415987,
+        "node_rmse_norm": 0.046964086373846727,
+        "pipe_rmse_norm": 0.11757603669322185,
+        "head_rmse_m": 0.3888244032859802,
+        "pressure_rmse_m": 0.3888244032859802,
+        "demand_rmse_m3s": 8.670104580232874e-05,
+        "flow_rmse_m3s": 0.0003982913779980757
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 75,
+      "elapsed_sec": 60.04,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.020966291780662692,
+        "data_node": 0.002614869119818596,
+        "data_edge": 0.016599063599616094,
+        "mass_balance": 0.001573042125362002,
+        "hazen_williams": 2.393156879359333e-05,
+        "pump_head_curve": 0.00015038042922741642,
+        "prv_behavior": 5.004958466890778e-06,
+        "node_mask_rate": 0.9498422314138973,
+        "pipe_mask_rate": 0.9957664391723535
+      },
+      "val": {
+        "node_mse_norm": 0.002122039686069421,
+        "pipe_mse_norm": 0.013452626729231002,
+        "total_data_mse": 0.015574666415300423,
+        "node_rmse_norm": 0.046065601983143786,
+        "pipe_rmse_norm": 0.11598545912842266,
+        "head_rmse_m": 0.39593520760536194,
+        "pressure_rmse_m": 0.39593520760536194,
+        "demand_rmse_m3s": 8.491644257446751e-05,
+        "flow_rmse_m3s": 0.00039290326195067356
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 76,
+      "elapsed_sec": 60.01,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.02127606265636441,
+        "data_node": 0.0026819040892292665,
+        "data_edge": 0.016829662682378992,
+        "mass_balance": 0.0015616019417720487,
+        "hazen_williams": 2.3817146970020012e-05,
+        "pump_head_curve": 0.00017358387812433363,
+        "prv_behavior": 5.492946246068326e-06,
+        "node_mask_rate": 0.950148630142212,
+        "pipe_mask_rate": 0.995801104972376
+      },
+      "val": {
+        "node_mse_norm": 0.0021129154403850695,
+        "pipe_mse_norm": 0.013348125272449815,
+        "total_data_mse": 0.015461040712834884,
+        "node_rmse_norm": 0.04596645995054513,
+        "pipe_rmse_norm": 0.1155340870585379,
+        "head_rmse_m": 0.3916785717010498,
+        "pressure_rmse_m": 0.3916785717010498,
+        "demand_rmse_m3s": 8.476358925690874e-05,
+        "flow_rmse_m3s": 0.0003913742292603362
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 77,
+      "elapsed_sec": 60.3,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.02021673443708934,
+        "data_node": 0.002628587772217549,
+        "data_edge": 0.015848650834431835,
+        "mass_balance": 0.001537479045253028,
+        "hazen_williams": 2.429726307181066e-05,
+        "pump_head_curve": 0.00017052458873033078,
+        "prv_behavior": 7.194763120691384e-06,
+        "node_mask_rate": 0.9475442409515381,
+        "pipe_mask_rate": 0.995506445672191
+      },
+      "val": {
+        "node_mse_norm": 0.0023647065703750504,
+        "pipe_mse_norm": 0.01312632932703333,
+        "total_data_mse": 0.01549103589740838,
+        "node_rmse_norm": 0.048628248687106246,
+        "pipe_rmse_norm": 0.1145701938858154,
+        "head_rmse_m": 0.38575422763824463,
+        "pressure_rmse_m": 0.38575422763824463,
+        "demand_rmse_m3s": 8.991314098238945e-05,
+        "flow_rmse_m3s": 0.00038810902020240304
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 78,
+      "elapsed_sec": 60.05,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.019370476039601306,
+        "data_node": 0.002538146935951184,
+        "data_edge": 0.015249224162958807,
+        "mass_balance": 0.0013959017512236351,
+        "hazen_williams": 2.3915045293583687e-05,
+        "pump_head_curve": 0.00015844027393838403,
+        "prv_behavior": 4.847920032481698e-06,
+        "node_mask_rate": 0.9458290743671991,
+        "pipe_mask_rate": 0.9952377857220226
+      },
+      "val": {
+        "node_mse_norm": 0.002225285617671883,
+        "pipe_mse_norm": 0.01662866117844841,
+        "total_data_mse": 0.01885394679612029,
+        "node_rmse_norm": 0.047172933104396665,
+        "pipe_rmse_norm": 0.12895216624178288,
+        "head_rmse_m": 0.40250101685523987,
+        "pressure_rmse_m": 0.40250101685523987,
+        "demand_rmse_m3s": 8.698361489223316e-05,
+        "flow_rmse_m3s": 0.0004368282639283548
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 79,
+      "elapsed_sec": 59.86,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.019340711885612774,
+        "data_node": 0.002532203382282865,
+        "data_edge": 0.015137938534220059,
+        "mass_balance": 0.0014766141767704895,
+        "hazen_williams": 2.4121212332187604e-05,
+        "pump_head_curve": 0.00016441368622027394,
+        "prv_behavior": 5.420847497482421e-06,
+        "node_mask_rate": 0.9471612425411449,
+        "pipe_mask_rate": 0.995463113422164
+      },
+      "val": {
+        "node_mse_norm": 0.002332057347995554,
+        "pipe_mse_norm": 0.013387146257532385,
+        "total_data_mse": 0.015719203605527938,
+        "node_rmse_norm": 0.048291379644772564,
+        "pipe_rmse_norm": 0.1157028359960653,
+        "head_rmse_m": 0.3843778669834137,
+        "pressure_rmse_m": 0.3843778669834137,
+        "demand_rmse_m3s": 8.927973976824433e-05,
+        "flow_rmse_m3s": 0.00039194586995136294
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    },
+    {
+      "epoch": 80,
+      "elapsed_sec": 59.99,
+      "lr": 0.00025,
+      "train": {
+        "total": 0.019648747263001462,
+        "data_node": 0.002666597433534323,
+        "data_edge": 0.01536699159837821,
+        "mass_balance": 0.0014265648294788072,
+        "hazen_williams": 2.399915284555165e-05,
+        "pump_head_curve": 0.00015877120176750978,
+        "prv_behavior": 5.823056826586871e-06,
+        "node_mask_rate": 0.9504550288705265,
+        "pipe_mask_rate": 0.9958357707723973
+      },
+      "val": {
+        "node_mse_norm": 0.002278978111934539,
+        "pipe_mse_norm": 0.01290830778657513,
+        "total_data_mse": 0.01518728589850967,
+        "node_rmse_norm": 0.04773864380074636,
+        "pipe_rmse_norm": 0.11361473402061517,
+        "head_rmse_m": 0.3879340887069702,
+        "pressure_rmse_m": 0.3879340887069702,
+        "demand_rmse_m3s": 8.8192340626847e-05,
+        "flow_rmse_m3s": 0.00038487237915686945
+      },
+      "physics_stage": 4,
+      "active_physics": [
+        "mass_balance",
+        "hazen_williams",
+        "pump_head_curve",
+        "prv_behavior"
+      ],
+      "w_node_masked": 1.0,
+      "w_edge_masked": 1.0,
+      "curriculum_event": null
+    }
+  ]
+}
